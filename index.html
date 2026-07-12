@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Pedidos Omnicanal - Falabella</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-screen" class="auth-wrapper">
+        <main class="login-card">
+            <div class="login-brand">
+                falabella<span class="dot">.</span>
+            </div>
+
+            <div class="login-header">
+                <h2>Bienvenido</h2>
+                <p>Inicia sesión para continuar</p>
+            </div>
+
+            <div id="error-message" class="alert-error" style="display: none;">
+                <i class="fa-solid fa-circle-exclamation"></i> Usuario o contraseña incorrectos
+            </div>
+
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="username">USUARIO</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="username" placeholder="Ingresa tu usuario" required autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">CONTRASEÑA</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="password" placeholder="Ingresa tu contraseña" required>
+                        <button type="button" id="toggle-password" class="toggle-pwd-btn">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="forgot-link-container">
+                    <a href="#" class="forgot-link">¿Olvidaste tu contraseña?</a>
+                </div>
+
+                <button type="submit" class="btn-login">Iniciar sesión</button>
+            </form>
+
+            <footer class="login-features">
+                <div class="feature-item">
+                    <div class="feature-icon bg-blue"><i class="fa-solid fa-wallet"></i></div>
+                    <div class="feature-text">
+                        <h4>Omnicanalidad</h4>
+                        <p>Integra todos nuestros canales de venta.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon bg-pink"><i class="fa-solid fa-chart-line"></i></div>
+                    <div class="feature-text">
+                        <h4>Seguimiento en tiempo real</h4>
+                        <p>Conoce el estado de tus pedidos en todo momento.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon bg-blue-shield"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div class="feature-text">
+                        <h4>Seguro y confiable</h4>
+                        <p>Tus datos y compras siempre protegidos.</p>
+                    </div>vi
+                </div>
+            </footer>
+        </main>
+    </div>
+
+
+    <div id="customer-screen" class="app-container" style="display: none;">
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-text">falabella<span class="dot">.</span></span>
+            </div>
+<nav class="menu">
+    <a href="#" class="menu-item active" data-target="inicio-pane"><i class="fa-solid fa-house"></i> Inicio</a>
+    <a href="#" class="menu-item" data-target="pedidos-pane"><i class="fa-solid fa-box"></i> Mis pedidos</a>
+    <a href="#" class="menu-item" data-target="datos-pane"><i class="fa-solid fa-user"></i> Mi cuenta</a>
+    <a href="#" class="menu-item" data-target="direcciones-pane"><i class="fa-solid fa-location-dot"></i> Direcciones</a>
+    <a href="#" class="menu-item" data-target="soporte-pane"><i class="fa-solid fa-headset"></i> Soporte Técnico</a>
+</nav>
+            <div class="sidebar-footer">
+                <button class="logout-btn btn-logout-action"><i class="fa-solid fa-arrow-right-from-bracket"></i> Cerrar sesión</button>
+            </div>
+        </aside>
+
+<main class="main-content">
+            
+            <div id="pedidos-pane" class="content-pane">
+                <header class="welcome-header">
+                    <h1>Hola, Aaron Gordiñi</h1>
+                    <p>Consulta el estado de tu pedido en tiempo real</p>
+                </header>
+
+                <section class="order-tracking-card">
+                    <div class="card-header">
+                        <div class="order-info">
+                            <h2>Estado de #PED-000125</h2>
+                            <span class="order-date">Fecha de compra: 10/06/2026 - 11:35 a.m.</span>
+                        </div>
+                        <span class="status-badge bg-green-light">Listo para recoger</span>
+                    </div>
+
+                    <div class="stepper">
+                        <div class="step completed">
+                            <div class="step-icon"><i class="fa-solid fa-check"></i></div>
+                            <div class="step-text">Pedido recibido<span class="step-time">11:35 a.m.</span></div>
+                        </div>
+                        <div class="step completed">
+                            <div class="step-icon"><i class="fa-solid fa-check"></i></div>
+                            <div class="step-text">En preparación<span class="step-time">12:10 p.m.</span></div>
+                        </div>
+                        <div class="step active">
+                            <div class="step-icon">3</div>
+                            <div class="step-text">Listo para recoger<span class="step-time">02:30 p.m.</span></div>
+                        </div>
+                        <div class="step pending">
+                            <div class="step-icon">4</div>
+                            <div class="step-text">Entregado<span class="step-time">Pendiente</span></div>
+                        </div>
+                    </div>
+
+                    <div class="grid-details">
+                        <div class="product-details-pane">
+                            <h3>Productos en este pedido</h3>
+                            <div class="product-item">
+                                <div class="product-img-wrapper">
+                                    <i class="fa-solid fa-laptop product-placeholder-icon"></i>
+                                </div>
+                                <div class="product-info-text">
+                                    <h4>Laptop Lenovo IdeaPad Slim</h4>
+                                    <p class="product-meta">Orden de Compra: <span>OC-8492041</span></p>
+                                    <p class="product-meta">LPN: <span>LPN-LN-7721</span></p>
+                                    <p class="product-meta">SKU: <span>HP15-512GB</span></p>
+                                </div>
+                                <div class="product-price">S/ 2,499.00</div>
+                            </div>
+                            <div class="price-summary">
+                                <div class="summary-row"><span>Subtotal del producto</span><span>S/ 2,499.00</span></div>
+                                <div class="summary-row"><span>Costo de envío / Retiro</span><span class="free">S/ 0.00 (Gratis)</span></div>
+                                <div class="summary-row"><span>Impuestos incluidos (IGV)</span><span>S/ 381.20</span></div>
+                                <hr>
+                                <div class="summary-row total"><span>Total Pagado</span><span>S/ 2,499.00</span></div>
+                            </div>
+                        </div>
+
+                        <div class="qr-delivery-pane">
+                            <div class="qr-alert-box">
+                                <i class="fa-solid fa-circle-info"></i>
+                                <p><strong>¡Tu pedido ya está listo!</strong> Acércate al área de <em>Click & Collect</em> en Falabella Mall Plaza Trujillo presenting tu DNI.</p>
+                            </div>
+                            <div class="qr-container">
+                                <p class="qr-title">Código de retiro asignado</p>
+                                <span class="qr-code-text">FX-731-90</span>
+                                <div class="qr-code-wrapper"><div id="qrcode"></div></div>
+                                <p class="qr-instructions">Muestra este código al operario del almacén para procesar la entrega rápida.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div id="inicio-pane" class="content-pane active">
+                
+                <header class="client-welcome-header" style="margin-bottom: 25px;">
+                    <h1 style="font-size: 24pt; font-weight: bold; color: #0f172a; margin: 0 0 5px 0;">Hola, Aaron</h1>
+                    <p style="color: #64748b; font-size: 11pt; margin: 0;">Aquí tienes un resumen de tu actividad en Falabella</p>
+                </header>
+
+                <div class="active-order-banner" style="background-color: #1d4ed8; color: #ffffff; border-radius: 12px; padding: 18px 24px; margin-bottom: 30px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center;">
+                    <div style="font-size: 12pt; font-weight: 500;">
+                        Pedido activo <span style="font-weight: bold; font-family: monospace;">#PED-000125</span> está listo para recoger
+                    </div>
+                    <button id="btn-client-view-details" style="background-color: #84cc16; color: #ffffff; border: none; padding: 10px 20px; font-size: 10pt; font-weight: bold; border-radius: 8px; cursor: pointer; transition: background 0.2s;">
+                        Ver detalles
+                    </button>
+                </div>
+
+                <section class="client-metrics-grid" style="display: table; width: 100%; table-layout: fixed; margin-bottom: 30px; border-collapse: separate; border-spacing: 15px 0; margin-left: -15px; margin-right: -15px;">
+                    <div class="client-metric-card" style="display: table-cell; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; vertical-align: top;">
+                        <span style="color: #64748b; font-size: 10pt; display: block; margin-bottom: 10px;">Pedidos activos</span>
+                        <span style="font-size: 24pt; font-weight: bold; color: #0f172a; display: block;">1</span>
+                    </div>
+                    <div class="client-metric-card" style="display: table-cell; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; vertical-align: top;">
+                        <span style="color: #64748b; font-size: 10pt; display: block; margin-bottom: 10px;">Entregados</span>
+                        <span style="font-size: 24pt; font-weight: bold; color: #0f172a; display: block;">4</span>
+                    </div>
+                    <div class="client-metric-card" style="display: table-cell; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; vertical-align: top;">
+                        <span style="color: #64748b; font-size: 10pt; display: block; margin-bottom: 10px;">Direcciones</span>
+                        <span style="font-size: 24pt; font-weight: bold; color: #0f172a; display: block;">1</span>
+                    </div>
+                    <div class="client-metric-card" style="display: table-cell; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; vertical-align: top;">
+                        <span style="color: #64748b; font-size: 10pt; display: block; margin-bottom: 10px;">Mensajes soporte</span>
+                        <span style="font-size: 24pt; font-weight: bold; color: #0f172a; display: block;">1</span>
+                    </div>
+                </section>
+
+                <div class="client-dashboard-layout" style="display: table; width: 100%; table-layout: fixed; margin-bottom: 30px; border-collapse: separate; border-spacing: 20px 0; margin-left: -20px; margin-right: -20px;">
+                    <div style="display: table-cell; width: 65%; vertical-align: top;">
+                        <div class="panel-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px; min-height: 320px;">
+                            <h3 style="font-size: 13pt; font-weight: bold; color: #0f172a; margin-top: 0; margin-bottom: 20px;">Pedidos recientes</h3>
+                            <table class="client-orders-table" style="width: 100%; border-collapse: collapse; text-align: left;">
+                                <thead>
+                                    <tr style="border-bottom: 1px solid #e2e8f0;">
+                                        <th style="padding: 12px 8px; color: #64748b; font-size: 9pt; font-weight: bold; text-transform: uppercase;">Folio</th>
+                                        <th style="padding: 12px 8px; color: #64748b; font-size: 9pt; font-weight: bold; text-transform: uppercase;">Fecha</th>
+                                        <th style="padding: 12px 8px; color: #64748b; font-size: 9pt; font-weight: bold; text-transform: uppercase;">Estado</th>
+                                        <th style="padding: 12px 8px; color: #64748b; font-size: 9pt; font-weight: bold; text-transform: uppercase;">Monto</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                                        <td style="padding: 16px 8px; font-size: 10pt; color: #334155; font-weight: 500;">PED-000125</td>
+                                        <td style="padding: 16px 8px; font-size: 10pt; color: #64748b;">10/06/2026</td>
+                                        <td style="padding: 16px 8px;">
+                                            <span class="status-badge bg-green-light" style="background-color: #ecfdf5; color: #059669; padding: 4px 10px; border-radius: 9999px; font-size: 9pt; font-weight: 500; display: inline-block;">Listo para recoger</span>
+                                        </td>
+                                        <td style="padding: 16px 8px; font-size: 10pt; color: #0f172a; font-weight: bold;">S/ 2,499.00</td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                                        <td style="padding: 16px 8px; font-size: 10pt; color: #334155; font-weight: 500;">PED-000118</td>
+                                        <td style="padding: 16px 8px; font-size: 10pt; color: #64748b;">28/05/2026</td>
+                                        <td style="padding: 16px 8px;">
+                                            <span class="status-badge bg-gray-light" style="background-color: #f1f5f9; color: #475569; padding: 4px 10px; border-radius: 9999px; font-size: 9pt; font-weight: 500; display: inline-block;">Entregado</span>
+                                        </td>
+                                        <td style="padding: 16px 8px; font-size: 10pt; color: #0f172a; font-weight: bold;">S/ 189.90</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 16px 8px; font-size: 10pt; color: #334155; font-weight: 500;">PED-000109</td>
+                                        <td style="padding: 16px 8px; font-size: 10pt; color: #64748b;">15/05/2026</td>
+                                        <td style="padding: 16px 8px;">
+                                            <span class="status-badge bg-gray-light" style="background-color: #f1f5f9; color: #475569; padding: 4px 10px; border-radius: 9999px; font-size: 9pt; font-weight: 500; display: inline-block;">Entregado</span>
+                                        </td>
+                                        <td style="padding: 16px 8px; font-size: 10pt; color: #0f172a; font-weight: bold;">S/ 349.00</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div style="display: table-cell; width: 35%; vertical-align: top;">
+                        <div class="panel-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px; min-height: 320px;">
+                            <h3 style="font-size: 13pt; font-weight: bold; color: #0f172a; margin-top: 0; margin-bottom: 40px;">Pedidos por mes</h3>
+                            <div class="client-bar-chart-mock" style="height: 140px; display: flex; align-items: flex-end; justify-content: space-around; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0;">
+                                <div style="width: 35px; background-color: #65a30d; height: 50%; border-radius: 6px 6px 0 0; position: relative;"></div>
+                                <div style="width: 35px; background-color: #65a30d; height: 95%; border-radius: 6px 6px 0 0; position: relative;"></div>
+                                <div style="width: 35px; background-color: #65a30d; height: 60%; border-radius: 6px 6px 0 0; position: relative;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="client-quick-actions" style="display: table; width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 20px 0; margin-left: -20px; margin-right: -20px;">
+                    <div class="action-card-btn" style="display: table-cell; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; text-align: center; cursor: pointer; transition: all 0.2s;">
+                        <div style="margin-bottom: 8px; color: #0f172a;"><i class="fa-solid fa-magnifying-glass" style="font-size: 16px;"></i></div>
+                        <span style="font-size: 10.5pt; font-weight: 500; color: #334155;">Consultar pedido</span>
+                    </div>
+                    <div class="action-card-btn" style="display: table-cell; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; text-align: center; cursor: pointer; transition: all 0.2s;">
+                        <div style="margin-bottom: 8px; color: #0f172a;"><i class="fa-solid fa-location-dot" style="font-size: 16px;"></i></div>
+                        <span style="font-size: 10.5pt; font-weight: 500; color: #334155;">Ver direcciones</span>
+                    </div>
+                    <div class="action-card-btn" style="display: table-cell; background: #ffffff; border: 2px solid #0f172a; border-radius: 12px; padding: 20px; text-align: center; cursor: pointer; transition: all 0.2s;">
+                        <div style="margin-bottom: 8px; color: #0f172a;"><i class="fa-regular fa-comment" style="font-size: 16px;"></i></div>
+                        <span style="font-size: 10.5pt; font-weight: bold; color: #0f172a;">Contactar soporte</span>
+                    </div>
+                </footer>
+            </div>
+            <div id="datos-pane" class="content-pane">
+                <header class="welcome-header">
+                    <h1>Mis Datos Personales</h1>
+                    <p>Información de tu cuenta de cliente para validaciones en tienda</p>
+                </header>
+                <div class="info-card">
+                    <h3><i class="fa-regular fa-id-card"></i> Datos del Titular</h3>
+                    <div class="datos-grid">
+                        <div class="dato-group"><label>Nombres y Apellidos</label><p class="dato-valor">Aaron Gordiñi Alva</p></div>
+                        <div class="dato-group"><label>Documento de Identidad (DNI)</label><p class="dato-valor">DNI 74839201</p></div>
+                        <div class="dato-group"><label>Correo Electrónico</label><p class="dato-valor">aaron.gordini@gmail.com</p></div>
+                        <div class="dato-group"><label>Número Telefónico</label><p class="dato-valor">+51 987 654 321</p></div>
+                    </div>
+                </div>
+            </div>
+
+<div id="direcciones-pane" class="content-pane">
+                <header class="welcome-header">
+                    <h1>Puntos de Retiro Seleccionados</h1>
+                    <p>Dirección exacta asignada para recoger tus compras de la plataforma</p>
+                </header>
+                <div class="info-card">
+                    <div class="direccion-header">
+                        <i class="fa-solid fa-location-dot map-marker-icon"></i>
+                        <div>
+                            <h3>Falabella Mall Plaza Trujillo</h3>
+                            <p>Av. Mansiche s/n, Trujillo, La Libertad (Perú)</p>
+                        </div>
+                    </div>
+                    <div id="map"></div>
+                    
+                    <div style="margin-top: 16px; text-align: left;">
+                        <button type="button" class="btn-login" style="width: auto; padding: 10px 20px; font-size: 14px; background-color: #61a60e; margin-top: 0; cursor: pointer; border: none; border-radius: 6px; color: white; font-weight: 500;">
+                            <i class="fa-solid fa-plus"></i> Nueva dirección
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div id="soporte-pane" class="content-pane">
+                <header class="welcome-header">
+                    <h1>Soporte al Cliente</h1>
+                    <p>Canal directo de comunicación sobre incidencias o entregas</p>
+                </header>
+                <div class="chat-wrapper">
+                    <div class="chat-header">
+                        <div class="chat-avatar"><i class="fa-solid fa-headset"></i></div>
+                        <div>
+                            <h3>Soporte Técnico Falabella</h3>
+                            <span class="chat-status"><span class="chat-dot"></span> Canales de atención en línea</span>
+                        </div>
+                    </div>
+                    <div class="chat-body">
+                        <div class="message incoming">
+                            <p>Hola Aaron, bienvenido al Soporte de Falabella. Veo que tu pedido <strong>#PED-000125</strong> ya está listo para recojo en el Mall Plaza Trujillo. ¿Tienes alguna duda sobre tu proceso de retiro?</p>
+                            <span class="message-time">Hoy, Hace un momento</span>
+                        </div>
+                    </div>
+                    <div class="chat-footer">
+                        <input type="text" placeholder="Escribe tu mensaje aquí..." disabled>
+                        <button class="chat-send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+        </main>
+    </div>
+
+
+    <div id="admin-screen" class="app-container" style="display: none;">
+       <aside class="sidebar">
+    <div class="brand">
+        <span class="brand-text">falabella<span class="dot">.</span></span>
+    </div>
+
+<nav class="menu" id="menu-admin-group">
+    <a href="#" class="menu-item active" data-target="admin-main-view" id="menu-admin-inicio">
+        <i class="fa-solid fa-house"></i> Inicio
+    </a>
+
+    <a href="#" class="menu-item" data-target="admin-orders-view">
+        <i class="fa-solid fa-box-open"></i> Pedidos
+    </a>
+    
+    <a href="#" class="menu-item" data-target="admin-detail-view">
+        <i class="fa-solid fa-receipt"></i> Validación de compra
+    </a>
+
+    <a href="#" class="menu-item" data-target="admin-almacen-view" id="menu-admin-almacen">
+        <i class="fa-solid fa-warehouse"></i> Almacén
+    </a>
+    
+    <a href="#" class="menu-item" data-target="admin-soporte-pane">
+        <i class="fa-solid fa-headset"></i> Soporte y Notif.
+    </a>
+</nav>
+<div class="sidebar-footer">
+    <button class="logout-btn btn-logout-action">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i> Cerrar sesión
+    </button>
+</div>
+</aside>
+<main class="main-content">
+            
+<div id="admin-main-view" class="content-pane active">
+            <header class="welcome-header">
+                <h1>Resumen de hoy</h1>
+                <p>Control logístico: domingo, 14 de junio de 2026</p>
+            </header>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-info"><h3>Pedidos totales</h3><div class="metric-number">128</div></div>
+                    <div class="metric-icon-box bg-box-blue"><i class="fa-solid fa-boxes-stacked"></i></div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-info"><h3>Pendientes</h3><div class="metric-number">45</div></div>
+                    <div class="metric-icon-box bg-box-red"><i class="fa-regular fa-clock"></i></div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-info"><h3>Listos para recoger</h3><div class="metric-number">32</div></div>
+                    <div class="metric-icon-box bg-box-green"><i class="fa-regular fa-circle-check"></i></div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-info"><h3>Entregados hoy</h3><div class="metric-number">51</div></div>
+                    <div class="metric-icon-box bg-box-purple"><i class="fa-solid fa-truck-ramp-box"></i></div>
+                </div>
+            </div>
+
+            <div class="admin-dashboard-layout">
+                <div class="panel-card">
+                    <h3>Pedidos por estado</h3>
+                    <div class="chart-content-wrapper">
+                        <div class="donut-chart-mock">
+                            <div class="inner-circle-text">128<span class="sub-label">items</span></div>
+                        </div>
+                        <ul class="chart-legend-list">
+                            <li><span class="legend-color bullet-red"></span> Pendientes (35%)</li>
+                            <li><span class="legend-color bullet-orange"></span> En preparación (23%)</li>
+                            <li><span class="legend-color bullet-green"></span> Listos para recoger (25%)</li>
+                            <li><span class="legend-color bullet-blue"></span> Entregados (17%)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="panel-card recents-panel">
+                    <h3>Pedidos recientes</h3>
+                    <div class="recents-list-container">
+                        <div class="recent-row-item dynamic-order-trigger" data-order="#PED-000125" data-client="Aaron Gordiñi Alva" data-prod="1 x Laptop Lenovo IdeaPad Slim" data-price="S/ 2,499.00">
+                            <div class="row-user-info">
+                                <div class="user-avatar-initials">AG</div>
+                                <div><h4>#PED-000125</h4><p>Aaron Gordiñi Alva</p></div>
+                            </div>
+                            <span class="status-badge bg-green-light">Listo para recoger</span>
+                        </div>
+                        <div class="recent-row-item dynamic-order-trigger" data-order="#PED-000124" data-client="María López Venegas" data-prod="1 x Smart TV Samsung 55'' UHD" data-price="S/ 1,899.00">
+                            <div class="row-user-info">
+                                <div class="user-avatar-initials">ML</div>
+                                <div><h4>#PED-000124</h4><p>María López Venegas</p></div>
+                            </div>
+                            <span class="status-badge bg-orange-light">En preparación</span>
+                        </div>
+                        <div class="recent-row-item dynamic-order-trigger" data-order="#PED-000123" data-client="Juan Pérez García" data-prod="2 x Audífonos JBL Tune Wireless" data-price="S/ 398.00">
+                            <div class="row-user-info">
+                                <div class="user-avatar-initials">JP</div>
+                                <div><h4>#PED-000123</h4><p>Juan Pérez García</p></div>
+                            </div>
+                            <span class="status-badge bg-blue-light">Entregado</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="admin-orders-view" class="content-pane">
+            <header class="welcome-header">
+                <h1>Listado General de Pedidos</h1>
+                <p>Monitoreo completo de los pedidos simulados del sistema.</p>
+            </header>
+
+            <div class="panel-card" style="width: 100%;">
+                <div class="card-table" style="max-height: 600px; overflow-y: auto;">
+                    <table class="orders-summary-table" style="width: 100%; border-collapse: collapse; text-align: left;">
+                        <thead>
+                            <tr style="background-color: #f8fafc; border-bottom: 2px solid #e2e8f0;">
+                                <th style="padding: 14px 10px; font-size: 10pt; color: #475569;">PEDIDO</th>
+                                <th style="padding: 14px 10px; font-size: 10pt; color: #475569;">CLIENTE</th>
+                                <th style="padding: 14px 10px; font-size: 10pt; color: #475569;">PRODUCTO</th>
+                                <th style="padding: 14px 10px; font-size: 10pt; color: #475569;">TIENDA ORIGEN</th>
+                                <th style="padding: 14px 10px; font-size: 10pt; color: #475569;">ESTADO</th>
+                                <th style="padding: 14px 10px; font-size: 10pt; color: #475569;">ACCIÓN</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-pedidos-generales">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+            <div id="admin-detail-view" class="content-pane" style="display: none;">
+    <header class="welcome-header">
+        <h1>Validación y Despacho de Compra</h1>
+        <p>Escanea el código QR del comprobante del cliente para verificar y confirmar la entrega.</p>
+    </header>
+
+    <div class="dashboard-lower-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+        
+        <div class="panel-card" style="text-align: center; padding: 40px 20px;">
+            <h3>Cámara / Escáner de Comprobante</h3>
+            <p style="color: #64748b; font-size: 10pt; margin-bottom: 20px;">Coloque el código QR de la boleta frente a la cámara</p>
+            
+            <div class="qr-scanner-box" style="width: 280px; height: 280px; border: 4px dashed #61a60e; margin: 0 auto; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: #f8fafc; position: relative;">
+                <i class="fa-solid fa-qrcode" style="font-size: 80px; color: #94a3b8;"></i>
+                <div class="scanner-line" style="width: 100%; height: 2px; background-color: #61a60e; position: absolute; top: 50%; left: 0; box-shadow: 0 0 8px #61a60e;"></div>
+                <span style="font-size: 9pt; color: #61a60e; font-weight: bold; margin-top: 15px;"><i class="fa-solid fa-circle-dot animate-pulse"></i> ESCANER ACTIVO</span>
+            </div>
+            
+            <div style="margin-top: 25px; font-size: 14px; font-weight: bold; color: #334155;">
+                Código LPN Detectado: <span style="color: #64748b; letter-spacing: 2px;">---------</span>
+            </div>
+        </div>
+
+        <div class="panel-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+                <h3>Datos de Validación</h3>
+                <p style="color: #64748b; font-size: 9pt; margin-bottom: 20px;">Esperando lectura de comprobante...</p>
+                
+                <hr style="border: 0; border-top: 1px solid #e2e8f0; margin-bottom: 15px;">
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                    <div>
+                        <label style="font-size: 9pt; color: #64748b; font-weight: bold; display: block; margin-bottom: 4px;">CLIENTE</label>
+                        <span style="font-size: 11pt; color: #94a3b8; font-weight: 500;">-- No registrado --</span>
+                    </div>
+                    <div>
+                        <label style="font-size: 9pt; color: #64748b; font-weight: bold; display: block; margin-bottom: 4px;">DNI</label>
+                        <span style="font-size: 11pt; color: #94a3b8; font-weight: 500;">--------</span>
+                    </div>
+                    <div>
+                        <label style="font-size: 9pt; color: #64748b; font-weight: bold; display: block; margin-bottom: 4px;">N° PEDIDO</label>
+                        <span style="font-size: 11pt; color: #94a3b8; font-weight: bold;">#PED-------</span>
+                    </div>
+                    <div>
+                        <label style="font-size: 9pt; color: #64748b; font-weight: bold; display: block; margin-bottom: 4px;">TIENDA DE ORIGEN</label>
+                        <span style="font-size: 11pt; color: #94a3b8; font-weight: 500;">--</span>
+                    </div>
+                </div>
+
+                <div style="background-color: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                    <label style="font-size: 9pt; color: #64748b; font-weight: bold; display: block; margin-bottom: 8px;">PRODUCTOS EN LA ORDEN</label>
+                    <p style="font-size: 10pt; color: #94a3b8; font-style: italic; margin: 0;">Ningún ítem cargado.</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <button type="button" style="width: 100%; background-color: #61a60e; color: white; border: none; padding: 14px; font-size: 11pt; font-weight: bold; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                    <i class="fa-solid fa-circle-check"></i> Confirmar Entrega de Pedido
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>
+            <div id="admin-almacen-view" style="display: none;">
+                <header class="admin-header">
+                    <div>
+                        <h1>Ubicación de producto (LPN)</h1>
+                        <p class="admin-subtitle">Módulo de localización y control de existencias en tiempo real</p>
+                    </div>
+                </header>
+
+                <section class="search-section-warehouse">
+                    <div class="search-input-wrapper">
+                        <input type="text" id="txt-almacen-search" value="HP15-512GB" placeholder="Buscar producto por SKU o código LPN...">
+                        <button id="btn-almacen-search-action" class="btn-warehouse-search">Buscar</button>
+                    </div>
+                </section>
+
+                <div class="warehouse-result-layout" id="panel-resultado-almacen">
+                    
+                    <div class="warehouse-card product-spec-card">
+                        <span class="w-card-label">PRODUCTO ENCONTRADO</span>
+                        <h3 class="w-product-title">Laptop Lenovo IdeaPad Slim</h3>
+                        <p class="w-product-sku">SKU: HP15-512GB</p>
+                        
+                        <div class="w-image-container-box">
+                            <i class="fa-solid fa-laptop" style="font-size: 70px; color: #94a3b8;"></i>
+                        </div>
+
+                        <div class="w-stock-container">
+                            <span class="w-stock-label">Stock disponible en tienda</span>
+                            <div class="w-stock-count">12 unidades</div>
+                        </div>
+                    </div>
+
+                    <div class="warehouse-card position-spec-card">
+                        <span class="w-card-label">POSICIÓN DE INVENTARIO (LPN)</span>
+                        
+                        <div class="w-lpn-code-display">
+                            LPN: A-12-04-02
+                        </div>
+
+                        <div class="w-grid-details-box">
+                            <div class="w-detail-cell">
+                                <span class="w-cell-label">Pasillo:</span>
+                                <span class="w-cell-value">A-12</span>
+                            </div>
+                            <div class="w-detail-cell">
+                                <span class="w-cell-label">Estante:</span>
+                                <span class="w-cell-value">04</span>
+                            </div>
+                            <div class="w-detail-cell">
+                                <span class="w-cell-label">Nivel:</span>
+                                <span class="w-cell-value">02</span>
+                            </div>
+                            <div class="w-detail-cell w-full-width">
+                                <span class="w-cell-label">Almacén de Origen:</span>
+                                <span class="w-cell-value">Mall Plaza Trujillo</span>
+                            </div>
+                        </div>
+
+                        <div class="w-card-footer-links">
+                            <button class="w-secondary-link-btn" onclick="alert('Buscando en red omnicanal de Falabella...')"><i class="fa-solid fa-store"></i> Ver stock en otras tiendas</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="admin-soporte-pane" class="content-pane" style="display: none;">
+    <header class="welcome-header">
+        <h1>Centro de Soporte Técnico</h1>
+        <p>Atiende las consultas, reclamos e incidencias de los clientes en tiempo real.</p>
+    </header>
+
+    <div class="dashboard-lower-grid" style="display: grid; grid-template-columns: 350px 1fr; gap: 20px; margin-top: 20px; height: 500px;">
+        
+        <div class="panel-card" style="padding: 15px; display: flex; flex-direction: column; overflow: hidden; background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+            <h3 style="margin-bottom: 10px; font-size: 12pt; color: #0f172a;">Conversaciones Activas</h3>
+            <div style="position: relative; margin-bottom: 15px;">
+                <input type="text" placeholder="Buscar cliente..." style="width: 100%; padding: 8px 12px 8px 35px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 10pt;">
+                <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 12px; top: 11px; color: #94a3b8; font-size: 10pt;"></i>
+            </div>
+            
+            <div style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;">
+                
+                <div style="padding: 12px; background-color: #f0fdf4; border-left: 4px solid #61a60e; border-radius: 4px; cursor: pointer;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                        <strong style="font-size: 10pt; color: #0f172a;">Aaron Gordiñi Alva</strong>
+                        <span style="font-size: 8pt; color: #61a60e; font-weight: bold;">Hace 2m</span>
+                    </div>
+                    <p style="font-size: 9pt; color: #334155; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Hola, mi QR no escanea en el tótem...</p>
+                </div>
+
+                <div style="padding: 12px; background-color: #f8fafc; border-radius: 4px; cursor: pointer; border: 1px solid #e2e8f0;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                        <strong style="font-size: 10pt; color: #0f172a;">María López Venegas</strong>
+                        <span style="font-size: 8pt; color: #64748b;">Hace 15m</span>
+                    </div>
+                    <p style="font-size: 9pt; color: #64748b; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">¿Puedo cambiar mi local de retiro hoy?</p>
+                </div>
+
+                <div style="padding: 12px; background-color: #f8fafc; border-radius: 4px; cursor: pointer; border: 1px solid #e2e8f0;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                        <strong style="font-size: 10pt; color: #0f172a;">Juan Pérez García</strong>
+                        <span style="font-size: 8pt; color: #64748b;">Ayer</span>
+                    </div>
+                    <p style="font-size: 9pt; color: #64748b; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">El pedido ya figura como entregado.</p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="panel-card" style="padding: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid #e2e8f0; background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+            <div style="padding: 15px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; gap: 12px; background-color: #f8fafc;">
+                <div style="width: 36px; height: 36px; background-color: #61a60e; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 10pt;">AG</div>
+                <div>
+                    <h4 style="margin: 0; font-size: 11pt; color: #0f172a;">Aaron Gordiñi Alva</h4>
+                    <p style="margin: 0; font-size: 8.5pt; color: #059669;"><i class="fa-solid fa-circle" style="font-size: 6px; vertical-align: middle;"></i> Cliente en línea • Pedido #PED-000125</p>
+                </div>
+            </div>
+
+            <div style="flex: 1; padding: 20px; overflow-y: auto; background-color: #ffffff; display: flex; flex-direction: column; gap: 15px;">
+                
+                <div style="align-self: flex-start; max-width: 70%; background-color: #f1f5f9; padding: 12px; border-radius: 12px 12px 12px 0; border: 1px solid #e2e8f0;">
+                    <p style="margin: 0; font-size: 10pt; color: #1e293b;">Buenas tardes soporte. Estoy frente al tótem de retiro de Mall Plaza Trujillo intentando escanear mi código QR pero la pantalla se queda congelada. ¿Me podrían ayudar a validar mi compra desde allá?</p>
+                    <span style="font-size: 7.5pt; color: #64748b; display: block; text-align: right; margin-top: 5px;">4:32 PM</span>
+                </div>
+
+                <div style="align-self: flex-end; max-width: 70%; background-color: #61a60e; color: white; padding: 12px; border-radius: 12px 12px 0 12px;">
+                    <p style="margin: 0; font-size: 10pt;">Hola Aaron, buenas tardes. Claro que sí, no te preocupes. Por favor, bríndame tu número de DNI para buscar tu orden en el sistema y proceder con tu despacho manual.</p>
+                    <span style="font-size: 7.5pt; color: #d1fae5; display: block; text-align: right; margin-top: 5px;">4:34 PM</span>
+                </div>
+
+            </div>
+
+            <div style="padding: 15px; border-top: 1px solid #e2e8f0; background-color: #f8fafc; display: flex; gap: 10px; align-items: center;">
+                <input type="text" placeholder="Escribe una respuesta para el cliente..." style="flex: 1; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 10pt;">
+                <button type="button" style="background-color: #61a60e; color: white; border: none; width: 42px; height: 42px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 11pt;">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+        </main> </div> <div id="comprobante-impresion" class="print-only-ticket">
+        <div class="ticket-header">
+            <h2 class="ticket-brand">falabella<span class="dot">.</span></h2>
+            <p class="ticket-company">SAGA FALABELLA S.A.</p>
+            <p class="ticket-ruc">R.U.C. N° 20100128056</p>
+            <p id="ticket-lbl-store">Tienda: Mall Plaza Trujillo - Click & Collect</p>
+        </div>
+        
+        <div class="ticket-divider">------------------------------------------</div>
+        
+        <div class="ticket-body-info">
+            <p class="ticket-title-main">** COMPROBANTE DE ENTREGA OMNICANAL **</p>
+            <p><strong>Nro. Pedido:</strong> <span id="ticket-order-id">#PED-000125</span></p>
+            <p><strong>Operación:</strong> Retiro en Tienda</p>
+            <p><strong>Fecha/Hora:</strong> 11/06/2026 - 10:10 a.m.</p>
+            <p><strong>Cliente:</strong> <span id="ticket-client-name">Aaron Gordiñi Alva</span></p>
+            <p><strong>Documento:</strong> <span id="ticket-client-dni">DNI 74839201</span></p>
+        </div>
+        
+        <div class="ticket-divider">------------------------------------------</div>
+        
+        <table class="ticket-table-products">
+            <thead>
+                <tr>
+                    <th class="col-cant">CANT.</th>
+                    <th class="col-desc">DESCRIPCIÓN</th>
+                    <th class="col-total">TOTAL</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-cant">1</td>
+                    <td class="col-desc" id="ticket-product-title">Laptop Lenovo IdeaPad Slim</td>
+                    <td class="col-total" id="ticket-product-price">S/ 2,499.00</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="ticket-divider">------------------------------------------</div>
+        
+        <div class="ticket-totals-zone">
+            <p>SUBTOTAL: <span id="ticket-subtotal">S/ 2,499.00</span></p>
+            <p>IGV INCLUIDO (18%): Asignado</p>
+            <p class="ticket-grand-total">TOTAL PAGADO: <span id="ticket-total">S/ 2,499.00</span></p>
+        </div>
+        
+        <div class="ticket-divider">------------------------------------------</div>
+        
+        <div class="ticket-footer">
+            <p>El cliente validó su identidad mediante firma digital y/o código QR verificado.</p>
+            <br>
+            <p>¡Gracias por comprar en Falabella!</p>
+            <p>--- Copia de Almacén / Control ---</p>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
